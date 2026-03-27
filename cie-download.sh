@@ -21,7 +21,7 @@ fetch() {
     local status=$(curl -s -o /dev/null -w "%{http_code}" "$url")
     
     if [ "$status" -eq 200 ]; then
-        echo -ne "${LGREEN}✓ Downloading:${NC} ${YELLOW}${file}${NC}"
+        echo -ne "${LGREEN}✦ Downloading:${NC} ${YELLOW}${file}${NC}"
         curl -s -o "${OUTPUT_DIR}${file}" "$url"
         echo -e "${LGREEN} (DONE)${NC}"
     else
